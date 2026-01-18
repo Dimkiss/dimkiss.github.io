@@ -1,0 +1,428 @@
+:root{
+  --m-text: #212529;
+  --m-muted: #6c757d;
+  --m-link: #0f6fc5;
+
+  --que-text: #001a1e;
+  --que-bg: #e7f3f5;
+  --que-border: #b8dce2;
+
+  --panel-border: #ced4da;
+  --page-bg: #fff;
+}
+
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+
+html{
+  font-family: sans-serif;
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--m-text);
+  text-align: left;
+  background-color: var(--page-bg);
+}
+
+/* ===== верх ===== */
+.mdlTop{
+  height: 44px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 16px;
+}
+
+.mdlTop__left{
+  font-size: 1.171875rem;   /* как .navbar-brand */
+  font-weight: 400;        /* не жирный */
+  line-height: inherit;
+  color: rgba(0, 0, 0, .9);
+  padding-top: .32421875rem;
+  padding-bottom: .32421875rem;
+}
+
+
+.mdlTop__right{
+  display:flex;
+  gap: 14px;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.mdlWrap{
+  padding: 12px 16px 24px;
+}
+
+/* ===== заголовок ===== */
+.mdlHeader{
+  background:#fff;
+  border: 1px solid #e5e5e5;
+  padding: 14px 16px;
+}
+
+.mdlHeader__title{
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 6px;
+}
+
+.mdlHeader__crumbs{
+  font-size: .8125rem;
+  color: var(--m-link);
+}
+
+.mdlMuted{ color: var(--m-muted); }
+
+/* ===== сетка ===== */
+.mdlGrid{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: 270px 1fr;
+  gap: 12px;
+  align-items:start;
+}
+
+@media (max-width: 1000px){
+  .mdlGrid{ grid-template-columns: 1fr; }
+}
+
+/* ===== левая панель ===== */
+.mdlCard{
+  background:#fff;
+  border: 1px solid var(--panel-border);
+  padding: .75rem;
+}
+
+.mdlCard__title{
+  font-size: .8125rem;
+  margin: 0 0 .75rem;
+  color: #343a40;
+}
+
+.mdlNavGrid{
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: .375rem;
+}
+
+.mdlNavBtn{
+  height: 26px;
+  border: 1px solid #adb5bd;
+  background:#fff;
+  border-radius: .125rem;
+  font-size: .75rem;
+  cursor:pointer;
+  padding: 0;
+}
+
+.mdlNavBtn:hover{
+  background:#f8f9fa;
+}
+
+.mdlSideLink{
+  display:inline-block;
+  margin-top: .75rem;
+  font-size: .8125rem;
+  color: var(--m-link);
+  text-decoration:none;
+}
+
+.mdlSideLink:hover{ text-decoration: underline; }
+
+.mdlSideHint{
+  margin-top: .75rem;
+  font-size: .8125rem;
+  color: var(--m-muted);
+}
+
+/* ===== основа ===== */
+.mdlMain{
+  display:flex;
+  flex-direction:column;
+  gap: 0; /* Moodle визуально “плотно” */
+}
+
+/* ===== строка вопроса ===== */
+.mdlQRow{
+  display:grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items:start;
+
+  /* Moodle: отступ между вопросами */
+  margin: 0 auto 1.8em auto;
+  clear: left;
+  text-align: left;
+}
+
+@media (max-width: 1000px){
+  .mdlQRow{ grid-template-columns: 1fr; }
+}
+
+/* левая карточка как на скрине */
+.mdlQSide__box{
+  background:#fff;
+  border: 1px solid var(--panel-border);
+  padding: .5rem .75rem;
+  font-size: .75rem;
+  color: #343a40;
+}
+
+.mdlQSide__num{
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+.mdlQSide__meta{
+  margin: .125rem 0;
+  color: #495057;
+}
+
+/* ===== formulation (главный голубой блок Moodle) ===== */
+.mdlQMain{
+  color: var(--que-text);
+  background-color: var(--que-bg);
+  border-color: var(--que-border);
+
+  position: relative;
+  padding: .75rem 1.25rem;
+  margin-bottom: 1rem;
+
+  border: 0 solid transparent; /* как у Moodle */
+  border-radius: .25rem;
+}
+
+/* ВАЖНО: чтобы твоя разметка “bar+body” выглядела как Moodle */
+.mdlQMain__bar{
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 0 .75rem;
+  display:flex;
+  justify-content:space-between;
+  gap: 10px;
+}
+
+.mdlQMain__title{
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mdlQMain__type{
+  font-size: .75rem;
+  color: var(--m-muted);
+  white-space: nowrap;
+}
+
+.mdlQMain__body{
+  padding: 0;
+}
+
+.mdlPrompt{
+  font-size: .8125rem;
+  margin: 0 0 .5rem;
+  color: #343a40;
+}
+
+/* ===== ответы: чисто, без рамок ===== */
+.mdlAnswers{
+  display:flex;
+  flex-direction:column;
+  gap: .75rem;
+}
+
+.mdlAnswer{
+  display:flex;
+  align-items:flex-start;
+  gap: .5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.mdlRadio{
+  width: 12px;
+  height: 12px;
+  border: 1px solid #6c757d;
+  border-radius: 50%;
+  margin-top: .2rem;
+  background:#fff;
+  flex: 0 0 auto;
+}
+
+.mdlLetter{
+  width: 1.25rem;
+  font-size: .8125rem;
+  color: #343a40;
+  flex: 0 0 auto;
+}
+
+.mdlAnswerText{
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--que-text);
+}
+
+/* если где-то оставался зелёный стиль */
+.mdlAnswer--ok{
+  border: none;
+  background: transparent;
+}
+
+/* ===== matching / ordering тоже без рамок ===== */
+.mdlMatch{
+  display:flex;
+  flex-direction:column;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.mdlMatchRow{
+  display:grid;
+  grid-template-columns: 1fr 240px;
+  gap: .75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: .9375rem;
+}
+
+.mdlMatchRight{
+  text-align:right;
+  font-weight: 600;
+}
+
+.mdlOrder{
+  margin: .75rem 0 0;
+  padding-left: 1.2rem;
+  font-size: .9375rem;
+}
+
+/* ===== подсказка (graderinfo) как “comment/outcome” ===== */
+.mdlHint{
+  position: relative;
+  padding: .75rem 1.25rem;
+  margin-top: .75rem;
+  border: 0 solid transparent;
+  border-radius: .25rem;
+
+  color: var(--que-text);
+  background-color: var(--que-bg);
+  border-color: var(--que-border);
+}
+
+.mdlHint__title{
+  font-weight: 600;
+  margin: 0 0 .25rem;
+  color: #0b5f6a;
+}
+
+.mdlHint__text{
+  margin: 0;
+  line-height: 1.5;
+}
+/* ===== FIX: чтобы блоки вопроса были на всю ширину правой колонки ===== */
+
+.mdlGrid{
+  width: 100%;
+}
+
+.mdlMain{
+  width: 100%;
+  min-width: 0;
+}
+
+.mdlQRow{
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  grid-template-columns: 110px minmax(0, 1fr);
+}
+
+.mdlQMain{
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.mdlState{
+  width: 14px;
+  margin-top: .15rem;
+  font-size: .9rem;
+  line-height: 1;
+  color: transparent;
+  flex: 0 0 auto;
+}
+
+.mdlState--ok{
+  color: #357a32; /* moodle green */
+}
+
+/* чтобы блок оставался "чистым" — не добавляем рамок */
+.mdlAnswer--ok{
+  border: none;
+  background: transparent;
+}
+.mdlQNo{
+  margin: 0;
+  font-size: 1em;
+  line-height: 1;
+  font-weight: 300;
+  color: #212529;
+}
+
+.mdlQNo__num{
+  font-size: 1.9em;
+  font-weight: 600;
+  margin-left: .15rem;
+  line-height: 1;
+}
+
+
+
+.mdlNavBtn--fake{
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+}
+.mdlNavGrid{
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: .375rem;
+}
+
+.mdlNavBtn{
+  height: 38px;
+  border: 3px solid #343a40;
+  background: #fff;
+  border-radius: .125rem;
+  font-size: .8125rem;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  padding: .35rem .4rem;
+}
+
+.mdlNavBtn--fake{
+  cursor: default;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mdlNavBtn--current{
+  border-width: 3px;        /* жирная рамка как на скрине */
+  padding: .25rem .3rem;    /* компенсируем, чтобы цифра не прыгала */
+}
